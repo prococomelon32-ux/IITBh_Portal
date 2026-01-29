@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IIT Bhilai | Smart Campus Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --bg: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            background-image: radial-gradient(circle at top right, #1e1b4b, #0f172a);
+            color: var(--text-main);
+            min-height: 100vh;
+        }
+
+        /* NAVBAR - Sleek & Translucent */
+        nav {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.4rem;
+            letter-spacing: -1px;
+            background: linear-gradient(to right, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-btns button {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: 0.3s;
+            font-weight: 600;
+        }
+
+        .nav-btns button:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* PAGES */
+        .page {
+            display: none;
+            padding: 40px 5%;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* HERO SECTION */
+        .hero {
+            text-align: center;
+            max-width: 800px;
+            margin: 80px auto;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            color: var(--text-dim);
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+        }
+
+        /* TESTIMONIALS - The "Sexy" Part */
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 60px;
+        }
+
+        .t-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            padding: 25px;
+            border-radius: 20px;
+            text-align: left;
+        }
+
+        .t-card img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            border: 2px solid var(--primary);
+        }
+
+        .t-card p {
+            font-style: italic;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        .t-card h4 {
+            margin: 10px 0 0 0;
+            font-size: 1rem;
+        }
+
+        /* LOGIN BOX */
+        .login-box {
+            max-width: 400px;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            padding: 40px;
+            margin: 60px auto;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: white;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            padding: 14px;
+            border: none;
+            color: white;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: scale(1.02);
+        }
+
+        /* DASHBOARD & FEED */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 30px;
+            border-radius: 24px;
+            margin-bottom: 30px;
+        }
+
+        .post {
+            background: var(--glass);
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .post:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .ai-tag {
+            display: inline-block;
+            margin-top: 10px;
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">IITB Portal</div>
+        <div class="nav-btns">
+            <button onclick="goHome()">Home</button>
+            <button onclick="showLogin()">Login</button>
+        </div>
+    </nav>
+
+    <div id="home" class="page show">
+        <div class="hero">
+            <h1>Innovation for <br><span style="color: var(--primary)">Tomorrow's Leaders</span></h1>
+            <p>The unified digital gateway for IIT Bhilai students. Experience the future of campus management with
+                AI-driven insights and anonymous community support.</p>
+            <button class="btn-primary" style="width: auto; padding: 15px 40px;" onclick="showLogin()">Get Started
+                Now</button>
+        </div>
+
+        <div class="testimonials">
+            <div class="t-card">
+                <img src="https://i.pravatar.cc/150?u=1" alt="User">
+                <p>"The anonymous confession feature helped me vent during finals. The AI replies are surprisingly
+                    soothing!"</p>
+                <h4>Arjun Mehta</h4>
+            </div>
+            <div class="t-card">
+                <img src="https://i.pravatar.cc/150?u=2" alt="User">
+                <p>"Finally, a portal that looks like it belongs in 2026. The UI is incredibly smooth."</p>
+                <h4>Sneha Rao</h4>
+            </div>
+            <div class="t-card">
+                <img src="https://i.pravatar.cc/150?u=5" alt="User">
+                <p>"Smart Campus indeed. Looking forward to more AI features being integrated."</p>
+                <h4>Rahul V.</h4>
+            </div>
+        </div>
+    </div>
+
+    <div id="login" class="page">
+        <div class="login-box">
+            <h2 style="margin-top:0">Welcome Back</h2>
+            <p style="color: var(--text-dim); margin-bottom: 30px;">Sign in to access your student dashboard.</p>
+            <input id="username" placeholder="Username (student)">
+            <input id="password" type="password" placeholder="Password (1234)">
+            <button class="btn-primary" onclick="login()">Sign In</button>
+            <p style="margin: 20px 0; font-size: 0.8rem; color: var(--text-dim)">OR</p>
+            <button class="btn-primary" style="background: var(--glass); border: 1px solid var(--border)"
+                onclick="demoLogin()">Use Demo Account</button>
+        </div>
+    </div>
+
+    <div id="dashboard" class="page">
+        <h2 style="font-size: 2rem; margin-bottom: 30px;">Student Dashboard</h2>
+
+        <div class="card">
+            <h3 style="margin-top:0">Campus Whispers</h3>
+            <p style="color: var(--text-dim)">Share your thoughts anonymously. Our AI will listen.</p>
+            <textarea id="confessionText" placeholder="What's on your mind today?"></textarea>
+            <button class="btn-primary" style="width: 150px;" onclick="postConfession()">Post Whisper</button>
+        </div>
+
+        <div class="card" style="background: none; border: none; padding: 0;">
+            <h3 style="margin-bottom: 20px;">Recent Confessions</h3>
+            <div id="confessionList"></div>
+        </div>
+    </div>
+
+    <script>
+        /* LOGIC REMAINS UNTOUCHED AS REQUESTED */
+        let currentUser = "";
+        let confessions = JSON.parse(localStorage.getItem("confessions")) || [];
+
+        function goHome() { hideAll(); document.getElementById("home").classList.add("show"); }
+        function showLogin() { hideAll(); document.getElementById("login").classList.add("show"); }
+        function hideAll() { document.querySelectorAll(".page").forEach(p => p.classList.remove("show")); }
+
+        function login() {
+            let u = document.getElementById("username").value;
+            let p = document.getElementById("password").value;
+            if (u == "student" && p == "1234") { currentUser = u; openDashboard(); }
+            else { alert("Invalid credentials"); }
+        }
+
+        function demoLogin() { currentUser = "demo_user"; openDashboard(); }
+
+        function openDashboard() {
+            hideAll();
+            document.getElementById("dashboard").classList.add("show");
+            loadConfessions();
+        }
+
+        const aiReplies = [
+            "You are not alone. Stay strong.",
+            "Everything will be okay.",
+            "Your feelings are valid.",
+            "Keep moving forward.",
+            "Better days are coming.",
+            "Stay positive and focused."
+        ];
+
+        function getAI() { return aiReplies[Math.floor(Math.random() * aiReplies.length)]; }
+
+        function postConfession() {
+            let text = document.getElementById("confessionText").value;
+            if (text.trim() == "") { alert("Write something"); return; }
+            confessions.unshift({ user: currentUser, msg: text, ai: getAI() });
+            localStorage.setItem("confessions", JSON.stringify(confessions));
+            document.getElementById("confessionText").value = "";
+            loadConfessions();
+        }
+
+        function loadConfessions() {
+            let html = "";
+            confessions.forEach(c => {
+                html += `
+                <div class="post">
+                    <div style="font-weight: 600; color: var(--primary); margin-bottom: 8px;">@Anonymous</div>
+                    <div style="line-height: 1.6;">${c.msg}</div>
+                    <div class="ai-tag">✨ AI: ${c.ai}</div>
+                </div>
+            `;
+            });
+            document.getElementById("confessionList").innerHTML = html;
+        }
+    </script>
+
+</body>
+
+</html>
